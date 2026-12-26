@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>UncensoredBookendSetpiece</AssemblyName>
+    <RootNamespace>UncensoredBookendSetpiece</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>https://github.com/Stefyfresh/UNBEATABLE-uncensored-bookend-setpiece</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <!-- <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json;
+      https://nuget.samboy.dev/v3/index.json
+    </RestoreAdditionalProjectSources> -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="./UncensoredBookend.bank" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+    <PackageReference Include="UnityEngine.Modules" Version="6000.3.6" IncludeAssets="compile" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2"
+      PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" Publicize="true">
+      <HintPath>..\Hints\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>..\Hints\Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\Hints\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\Hints\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\Hints\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <!-- <Reference Include="DOTween">
+      <HintPath>..\Hints\DOTween.dll</HintPath>
+    </Reference> -->
+    <!-- <Reference Include="Rewired_Core" Publicize="true">
+      <HintPath>..\Hints\Rewired_Core.dll</HintPath>
+    </Reference> -->
+    <Reference Include="FMODUnity" Publicize="true">
+      <HintPath>..\Hints\FMODUnity.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Addressables" Publicize="true">
+      <HintPath>..\Hints\Unity.Addressables.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
