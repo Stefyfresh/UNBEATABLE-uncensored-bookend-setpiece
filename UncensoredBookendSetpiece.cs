@@ -56,7 +56,7 @@ namespace UncensoredBookendSetpiece
             byte[] fileContent = memoryStream.ToArray();
             stream.Dispose();
 
-            // Create textAsset and load bank
+            // Create TextAsset and load bank
             TextAsset bank = new TextAsset(fileContent);
             RuntimeManager.LoadBank(bank, true);
 
@@ -119,7 +119,7 @@ namespace UncensoredBookendSetpiece
                                 // Start audio if not started
                                 if (chanPosition > 0 && !UncensoredBookendSetpiece.startedAudio && UncensoredBookendSetpiece.sound.hasHandle())
                                 {
-                                    UncensoredBookendSetpiece.Logger.LogInfo(RuntimeManager.CoreSystem.playSound(UncensoredBookendSetpiece.sound, UncensoredBookendSetpiece.musicGroup, false, out Channel customChannel));
+                                    RuntimeManager.CoreSystem.playSound(UncensoredBookendSetpiece.sound, UncensoredBookendSetpiece.musicGroup, false, out Channel customChannel);
                                     UncensoredBookendSetpiece.channel = customChannel;
                                     UncensoredBookendSetpiece.startedAudio = true;
                                 }
@@ -127,19 +127,20 @@ namespace UncensoredBookendSetpiece
                                 // Sync code (scuffed, but FMOD be FMOD)
                                 UncensoredBookendSetpiece.channel.getPosition(out uint chanPositionCustom, TIMEUNIT.MS);
                                 int error = (int)chanPosition - (int)chanPositionCustom;
-                                // channel.getPitch(out float pitch);
+
 
                                 if (Mathf.Abs(error) > 125)
                                 {
+                                    // Seek directly in high error for lag spikes or parameter transitions
+                                    // Don't want to do this often to avoid the audio skipping
                                     channel.setPitch(1);
-                                    // UncensoredBookendSetpiece.Logger.LogWarning("Error is high, seeking!");
                                     UncensoredBookendSetpiece.channel.setPosition(chanPosition, TIMEUNIT.MS);
                                 }
                                 else
                                 {
+                                    // Change pitch (speed) of existing instance to compensate for delay when needed
                                     channel.setPitch(Mathf.Clamp(1 - (error + Time.deltaTime) * 0.005f, 0, 2));
                                 }
-                                // UncensoredBookendSetpiece.Logger.LogInfo($"Base game: {(int)chanPosition:0} | Custom: {(int)chanPositionCustom:0} | Delta: {error:0} | Pitch: {pitch:0.000}");
                             }
                         }
                     }
